@@ -11,6 +11,10 @@ language-servers = ["rust-analyzer"]
 indent = { tab-width = 4, unit = "    " }
 
 [language-server.rust-analyzer]
+# Runs rust-analyzer from the project's own toolchain (via rustup).
+# If Helix says "LSP exited" in a Rust project, that toolchain is missing the
+# rust-analyzer component. Fix: run this inside the project, then :lsp-restart
+#   rustup component add rust-analyzer
 command = "rust-analyzer"
 
 [language-server.rust-analyzer.config.files]
@@ -30,18 +34,32 @@ command = "gopls"
 [[language]]
 name = "python"
 file-types = ["py"]
+# No ".git" here: Helix picks the top-most directory containing a root marker,
+# so ".git" would hide a Python project that lives in a repo subdirectory.
+roots = ["pyproject.toml", ".python-version", "pyrightconfig.json", "setup.py", "requirements.txt"]
 auto-format = true
 formatter = { command = "ruff", args = ["format", "-"] }
-language-servers = ["pyright"]
+language-servers = ["basedpyright", "ruff"]
 indent = { tab-width = 4, unit = "    " }
+
+# Install: uv tool install basedpyright
+# Reads [tool.basedpyright] and [tool.pyright] from the project. Do not set a
+# global pythonPath here: it overrides every project's venv. The interpreter
+# comes from the project's venvPath/venv, else from `python` on PATH.
+[language-server.basedpyright]
+command = "basedpyright-langserver"
+args = ["--stdio"]
+
+# Defaults for projects without their own type-checker config.
+[language-server.basedpyright.config.basedpyright.analysis]
+typeCheckingMode = "basic"
+autoSearchPaths = true
+useLibraryCodeForTypes = true
+diagnosticMode = "openFilesOnly"
 
 [language-server.ruff]
 command = "ruff"
 args = ["server"]
-
-[language-server.pyright]
-command = "pyright-langserver"
-args = ["--stdio"]
 
 [[language]]
 name = "zig"
