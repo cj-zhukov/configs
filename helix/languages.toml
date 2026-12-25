@@ -1,3 +1,4 @@
+# --- Rust ---
 [[language]]
 name = "rust"
 scope = "source.rust"
@@ -20,6 +21,7 @@ command = "rust-analyzer"
 [language-server.rust-analyzer.config.files]
 excludeDirs = ["target"]
 
+# --- Go ---
 [[language]]
 name = "go"
 file-types = ["go"]
@@ -31,6 +33,7 @@ indent = { tab-width = 4, unit = "    " }
 [language-server.gopls]
 command = "gopls"
 
+# --- Python ---
 [[language]]
 name = "python"
 file-types = ["py"]
@@ -61,6 +64,7 @@ diagnosticMode = "openFilesOnly"
 command = "ruff"
 args = ["server"]
 
+# --- Zig ---
 [[language]]
 name = "zig"
 file-types = ["zig"]
